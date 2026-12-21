@@ -17,7 +17,7 @@ def get_client():
     global _client
     if _client is None:
         _client = weaviate.connect_to_local(
-            host="localhost",
+            host="weaviate",
             port=8080,
             grpc_port=50051,
             additional_config=AdditionalConfig(
