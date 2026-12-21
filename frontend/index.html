@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nestwell Realty — Pune's Trusted Property Partner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .serif { font-family: 'Playfair Display', serif; }
+    /* Chat scrollbar */
+    #chat-messages::-webkit-scrollbar { width: 6px; }
+    #chat-messages::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-800 text-white flex items-center justify-center font-bold text-lg">N</div>
+        <div>
+          <div class="serif text-xl font-bold tracking-tight text-slate-900">Nestwell Realty</div>
+          <div class="text-[11px] uppercase tracking-widest text-emerald-700 font-semibold">Pune • Mumbai • NRI Desk</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#listings" class="hover:text-emerald-800 transition">Listings</a>
+        <a href="#services" class="hover:text-emerald-800 transition">Services</a>
+        <a href="#fees" class="hover:text-emerald-800 transition">Fee Schedule</a>
+        <a href="#faq" class="hover:text-emerald-800 transition">FAQ</a>
+      </nav>
+
+      <button onclick="toggleChat(true)"
+        class="bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        Ask Nestwell AI
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-6">
+          RERA-Compliant • Transparent 1% Buyer Brokerage
+        </div>
+        <h1 class="serif text-4xl md:text-6xl font-bold leading-tight mb-6">
+          Find your next address in Pune with confidence.
+        </h1>
+        <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+          Curated 2BHK, 3BHK, villas, and commercial spaces. Talk to our AI property specialist to explore listings, understand fees, or schedule a site visit in seconds.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <button onclick="toggleChat(true)"
+            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-7 py-3.5 rounded-xl transition shadow-lg">
+            Chat with Property AI
+          </button>
+          <a href="#listings"
+            class="border border-white/25 hover:border-white/50 text-white font-semibold px-7 py-3.5 rounded-xl transition">
+            Browse Catalogue
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Quick Cards -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-5">
+          <div class="text-3xl font-bold text-emerald-400">2%</div>
+          <div class="text-sm text-slate-300 mt-1">Standard resale brokerage (1% buyer + 1% seller)</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-5">
+          <div class="text-3xl font-bold text-emerald-400">₹0</div>
+          <div class="text-sm text-slate-300 mt-1">Upfront registration or site-visit charge</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-5">
+          <div class="text-3xl font-bold text-emerald-400">18%</div>
+          <div class="text-sm text-slate-300 mt-1">GST applicable on brokerage invoices</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-5">
+          <div class="text-3xl font-bold text-emerald-400">24/7</div>
+          <div class="text-sm text-slate-300 mt-1">AI assistant for instant property answers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Listings -->
+  <section id="listings" class="max-w-7xl mx-auto px-6 py-20">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <h2 class="serif text-3xl font-bold text-slate-900">Featured Properties</h2>
+        <p class="text-slate-500 mt-2">Ask the AI assistant for live availability, pricing, and site visits.</p>
+      </div>
+      <button onclick="quickAsk('Show me available 3BHK properties in Pune under 1.6 Cr')"
+        class="hidden sm:inline-flex text-sm font-semibold text-emerald-800 hover:text-emerald-950 underline underline-offset-4">
+        Ask AI for matches →
+      </button>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Card 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <div class="h-48 bg-gradient-to-br from-emerald-100 to-teal-200 flex items-center justify-center">
+          <span class="text-emerald-900 font-semibold text-sm bg-white/80 px-3 py-1 rounded-full">NW-112 • Kothrud</span>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg">3 BHK • Fully Furnished</h3>
+            <span class="text-emerald-700 font-bold">₹1.62 Cr</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-2">1,480 sq.ft. • Ready to Move</p>
+          <button onclick="quickAsk('Tell me more about property NW-112 and book a site visit')"
+            class="mt-5 w-full py-2.5 rounded-xl border border-emerald-800 text-emerald-800 hover:bg-emerald-800 hover:text-white text-sm font-semibold transition">
+            Enquire via AI
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <div class="h-48 bg-gradient-to-br from-amber-100 to-orange-200 flex items-center justify-center">
+          <span class="text-amber-900 font-semibold text-sm bg-white/80 px-3 py-1 rounded-full">NW-117 • Kharadi</span>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg">3 BHK • Fully Furnished</h3>
+            <span class="text-emerald-700 font-bold">₹1.44 Cr</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-2">1,610 sq.ft. • Ready to Move</p>
+          <button onclick="quickAsk('Tell me more about property NW-117 and book a site visit')"
+            class="mt-5 w-full py-2.5 rounded-xl border border-emerald-800 text-emerald-800 hover:bg-emerald-800 hover:text-white text-sm font-semibold transition">
+            Enquire via AI
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <div class="h-48 bg-gradient-to-br from-sky-100 to-indigo-200 flex items-center justify-center">
+          <span class="text-indigo-900 font-semibold text-sm bg-white/80 px-3 py-1 rounded-full">NW-120 • Viman Nagar</span>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg">3 BHK • Semi-Furnished</h3>
+            <span class="text-emerald-700 font-bold">₹1.78 Cr</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-2">1,680 sq.ft. • Ready to Move</p>
+          <button onclick="quickAsk('Tell me more about property NW-120 and book a site visit')"
+            class="mt-5 w-full py-2.5 rounded-xl border border-emerald-800 text-emerald-800 hover:bg-emerald-800 hover:text-white text-sm font-semibold transition">
+            Enquire via AI
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Fee Summary -->
+  <section id="services" class="bg-white border-y border-slate-200 py-20">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+      <div>
+        <h3 class="font-bold text-xl mb-2">Residential Sales</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Transparent 2% standard brokerage on resale (1% each side), minimum ₹50,000 per party below ₹50L. 50% on agreement, 50% on registration.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-xl mb-2">Rentals & Corporate Leasing</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">1 month rent from tenant and landlord for standard 11–22 month leases. Dedicated NRI and corporate lease desk.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-xl mb-2">Home Loan & Legal Support</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Verified partner banks, title checks, agreement drafting, and optional leave & license e-registration coordination (₹2,500 flat).</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-slate-400 py-12 text-sm">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-6">
+      <div>
+        <div class="serif text-white text-lg font-bold">Nestwell Realty</div>
+        <p class="mt-1">Pune & Mumbai • Verified Listings • RERA Compliant</p>
+      </div>
+      <div>© 2026 Nestwell Realty. Powered by LeadFlow AI.</div>
+    </div>
+  </footer>
+
+  <!-- Floating Chat Toggle Button -->
+  <button id="chat-fab" onclick="toggleChat(true)"
+    class="fixed bottom-6 right-6 z-50 bg-emerald-800 hover:bg-emerald-900 text-white shadow-2xl rounded-full px-5 py-4 flex items-center gap-3 font-semibold transition">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-ping"></span>
+    <span>Nestwell AI Assistant</span>
+  </button>
+
+  <!-- Chat Drawer -->
+  <div id="chat-window" class="fixed bottom-6 right-6 z-50 w-[92vw] max-w-[420px] h-[620px] max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col hidden overflow-hidden">
+    <!-- Header -->
+    <div class="bg-emerald-900 text-white px-5 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-emerald-700 flex items-center justify-center font-bold">N</div>
+        <div>
+          <div class="font-bold text-sm">Nestwell Realty Assistant</div>
+          <div class="text-[11px] text-emerald-200">Online • Answers from verified catalogue</div>
+        </div>
+      </div>
+      <button onclick="toggleChat(false)" class="text-emerald-200 hover:text-white text-xl leading-none px-2">×</button>
+    </div>
+
+    <!-- Messages -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
+      <!-- Initial welcome message -->
+      <div class="flex gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-emerald-800 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">N</div>
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-slate-700 shadow-sm">
+          Namaste! I'm the Nestwell Realty AI assistant. Ask me about our Pune listings, brokerage fees, NRI desk, or say <b>"I want to buy a 3BHK in Pune"</b> to schedule a site visit.
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Suggestions -->
+    <div class="px-4 py-2 bg-slate-50 border-t border-slate-100 flex gap-2 overflow-x-auto">
+      <button onclick="quickAsk('What are the brokerage fees?')" class="shrink-0 text-xs bg-white border border-slate-200 hover:border-emerald-600 px-3 py-1.5 rounded-full text-slate-700">Brokerage fees</button>
+      <button onclick="quickAsk('I want to buy a 3BHK in Pune')" class="shrink-0 text-xs bg-white border border-slate-200 hover:border-emerald-600 px-3 py-1.5 rounded-full text-slate-700">Buy 3BHK</button>
+      <button onclick="quickAsk('How does the NRI desk work?')" class="shrink-0 text-xs bg-white border border-slate-200 hover:border-emerald-600 px-3 py-1.5 rounded-full text-slate-700">NRI desk</button>
+    </div>
+
+    <!-- Input -->
+    <form id="chat-form" onsubmit="sendMessage(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+      <input id="chat-input" type="text" placeholder="Ask about properties, fees, or book a visit..."
+        class="flex-1 text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-700" autocomplete="off" />
+      <button type="submit" id="send-btn"
+        class="bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+        Send
+      </button>
+    </form>
+  </div>
+
+  <script>
+    // Point this to your FastAPI backend. If opening index.html directly from FastAPI static mount, use "/api".
+    const API_BASE = "http://127.0.0.1:8000/api";
+
+    let sessionId = localStorage.getItem("nestwell_session_id");
+    if (!sessionId) {
+      sessionId = crypto.randomUUID ? crypto.randomUUID() : "sess-" + Date.now();
+      localStorage.setItem("nestwell_session_id", sessionId);
+    }
+
+    // Load history from sessionStorage so reload keeps context for the conversation
+    let history = JSON.parse(sessionStorage.getItem("nestwell_history") || "[]");
+    let uiMessages = JSON.parse(sessionStorage.getItem("nestwell_ui") || "[]");
+
+    const messagesEl = document.getElementById("chat-messages");
+    const chatWindow = document.getElementById("chat-window");
+    const chatFab = document.getElementById("chat-fab");
+    const inputEl = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    function toggleChat(open) {
+      if (open) {
+        chatWindow.classList.remove("hidden");
+        chatFab.classList.add("hidden");
+        renderStoredMessages();
+        inputEl.focus();
+      } else {
+        chatWindow.classList.add("hidden");
+        chatFab.classList.remove("hidden");
+      }
+    }
+
+    function renderStoredMessages() {
+      // Keep initial welcome message, then append saved turns
+      const welcome = messagesEl.firstElementChild;
+      messagesEl.innerHTML = "";
+      messagesEl.appendChild(welcome);
+      uiMessages.forEach(m => appendBubble(m.role, m.content, false));
+      scrollBottom();
+    }
+
+    function appendBubble(role, text, save = true) {
+      const isUser = role === "user";
+      const wrapper = document.createElement("div");
+      wrapper.className = `flex gap-2.5 ${isUser ? "justify-end" : ""}`;
+
+      if (isUser) {
+        wrapper.innerHTML = `
+          <div class="bg-emerald-800 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm max-w-[82%] shadow-sm whitespace-pre-wrap">${escapeHtml(text)}</div>
+        `;
+      } else {
+        wrapper.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-emerald-800 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">N</div>
+          <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-slate-700 shadow-sm max-w-[85%] whitespace-pre-wrap">${formatMarkdown(text)}</div>
+        `;
+      }
+      messagesEl.appendChild(wrapper);
+
+      if (save) {
+        uiMessages.push({ role, content: text });
+        sessionStorage.setItem("nestwell_ui", JSON.stringify(uiMessages));
+      }
+      scrollBottom();
+    }
+
+    function appendTyping() {
+      const el = document.createElement("div");
+      el.id = "typing-indicator";
+      el.className = "flex gap-2.5";
+      el.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-emerald-800 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">N</div>
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-slate-400 shadow-sm">
+          Thinking...
+        </div>
+      `;
+      messagesEl.appendChild(el);
+      scrollBottom();
+    }
+
+    function removeTyping() {
+      const el = document.getElementById("typing-indicator");
+      if (el) el.remove();
+    }
+
+    function scrollBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    function formatMarkdown(text) {
+      // Simple safe formatting: line breaks, bold, bullet dashes, code ticks
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
+      safe = safe.replace(/^\s*[-•]\s+(.*)$/gm, "• $1");
+      return safe;
+    }
+
+    function quickAsk(text) {
+      toggleChat(true);
+      inputEl.value = text;
+      sendMessage(new Event("submit"));
+    }
+
+    async function sendMessage(e) {
+      e.preventDefault();
+      const prompt = inputEl.value.trim();
+      if (!prompt) return;
+
+      inputEl.value = "";
+      appendBubble("user", prompt);
+      sendBtn.disabled = true;
+      appendTyping();
+
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 120000);
+
+        const resp = await fetch(`${API_BASE}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            session_id: sessionId,
+            message: prompt,
+            history: history
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeout);
+
+        removeTyping();
+
+        if (!resp.ok) {
+          const errText = await resp.text();
+          appendBubble("assistant", `Backend error (${resp.status}): ${errText.slice(0, 200)}`);
+        } else {
+          const data = await resp.json();
+          const answer = data.answer || "Sorry, I could not generate an answer.";
+          appendBubble("assistant", answer);
+          history.push({ role: "user", content: prompt });
+          history.push({ role: "assistant", content: answer });
+          sessionStorage.setItem("nestwell_history", JSON.stringify(history));
+        }
+      } catch (err) {
+        removeTyping();
+        if (err.name === "AbortError") {
+          appendBubble("assistant", "The assistant took too long to respond. Please try again.");
+        } else {
+          appendBubble("assistant", "Cannot reach the Nestwell AI backend. Make sure FastAPI is running on port 8000.");
+        }
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.focus();
+      }
+    }
+  </script>
+</body>
+</html>

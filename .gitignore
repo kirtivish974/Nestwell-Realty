@@ -1,0 +1,21 @@
+# Secrets
+.env
+credentials/
+*.json
+!package.json
+
+# Local DB
+leadflow.db
+*.db
+*.sqlite3
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

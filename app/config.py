@@ -1,0 +1,42 @@
+# app/config.py
+import os
+from pathlib import Path
+from types import SimpleNamespace
+from dotenv import load_dotenv
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
+
+WEAVIATE_URL = os.getenv("WEAVIATE_URL", "http://localhost:8080")
+WEAVIATE_API_KEY = os.getenv("WEAVIATE_API_KEY", "")
+
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+GROQ_API_KEY = os.environ["GROQ_API_KEY"]
+
+COLLECTION_NAME = os.getenv("WEAVIATE_COLLECTION", "MyDocs")
+DATASET_DIR = PROJECT_ROOT / "dataset"
+
+GOOGLE_CALENDAR_ID = os.getenv("GOOGLE_CALENDAR_ID", "primary")
+GOOGLE_SHEETS_ID = os.getenv("GOOGLE_SHEETS_ID", "")
+GOOGLE_SHEETS_TAB = os.getenv("GOOGLE_SHEETS_TAB", "Leads")
+GMAIL_SENDER = os.getenv("GMAIL_SENDER", "")
+SALES_NOTIFICATION_EMAIL = os.getenv("SALES_NOTIFICATION_EMAIL", "")
+GOOGLE_SERVICE_ACCOUNT_FILE = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE", "")
+GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "")
+
+# --- Settings shim so services can do `from app.config import settings` ---
+settings = SimpleNamespace(
+    WEAVIATE_URL=WEAVIATE_URL,
+    WEAVIATE_API_KEY=WEAVIATE_API_KEY,
+    COLLECTION_NAME=COLLECTION_NAME,
+    DATASET_DIR=DATASET_DIR,
+    GOOGLE_API_KEY=GOOGLE_API_KEY,
+    GROQ_API_KEY=GROQ_API_KEY,
+    GOOGLE_CALENDAR_ID=GOOGLE_CALENDAR_ID,
+    GOOGLE_SHEETS_ID=GOOGLE_SHEETS_ID,
+    GOOGLE_SHEETS_TAB=GOOGLE_SHEETS_TAB,
+    GMAIL_SENDER=GMAIL_SENDER,
+    SALES_NOTIFICATION_EMAIL=SALES_NOTIFICATION_EMAIL,
+    GOOGLE_SERVICE_ACCOUNT_FILE=GOOGLE_SERVICE_ACCOUNT_FILE,
+    GMAIL_APP_PASSWORD=GMAIL_APP_PASSWORD,
+)

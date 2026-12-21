@@ -1,0 +1,32 @@
+# Core web framework
+fastapi
+uvicorn[standard]
+
+# LangChain / LangGraph
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-groq
+langgraph
+
+# Vector DB
+weaviate-client
+
+# Google APIs (Calendar / Sheets / Gmail)
+google-api-python-client
+google-auth
+google-auth-httplib2
+google-auth-oauthlib
+
+# Database
+sqlalchemy
+
+# Config / env
+python-dotenv
+
+# HTTP / utilities
+requests
+
+# Pydantic (usually pulled by fastapi, pin explicitly for safety)
+pydantic
