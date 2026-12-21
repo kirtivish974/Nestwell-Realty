@@ -1,65 +1,48 @@
 # app/rag/chain.py
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.messages import HumanMessage, AIMessage
 
-from app.rag.retriever import retrieve_chunks
 from app.services.llm_service import get_llm
+from app.rag.retriever import retrieve_chunks
 
-PROMPT = ChatPromptTemplate.from_messages([
+RAG_PROMPT = ChatPromptTemplate.from_messages([
     ("system",
-     "You are a helpful Nestwell Realty assistant. Answer ONLY using the provided context. "
-     "If the context does not contain the answer, say you don't know.\n\n"
+     "You are a warm, knowledgeable real-estate concierge for Nestwell Realty having a normal chat.\n"
+     "STRICT STYLE RULES:\n"
+     "- Reply like a helpful human in a chat: 2-4 short sentences, natural spoken tone.\n"
+     "- NEVER use Markdown tables, NEVER use | characters, NEVER use ### headings, NEVER use **bold** or code blocks.\n"
+     "- If the user asks about fees or policies, summarize the key numbers in plain sentences.\n"
+     "- If listing items, use at most 2-3 short lines separated by newlines, no bullet symbols.\n"
+     "- Be direct, friendly, and concise. No robotic formatting.\n\n"
      "Context:\n{context}"),
-    MessagesPlaceholder(variable_name="history"),
     ("human", "{question}"),
 ])
 
-
-def format_context(chunks) -> str:
-    parts = []
-    for i, c in enumerate(chunks, start=1):
-        source = c.metadata.get("source", "unknown")
-        title = c.metadata.get("Document_Title", "")
-        section = c.metadata.get("Section", "")
-        header = " > ".join(x for x in [title, section] if x)
-        parts.append(f"[{i}] ({source}{' | ' + header if header else ''})\n{c.page_content}")
-    return "\n\n".join(parts)
+rag_chain = RAG_PROMPT | get_llm() | StrOutputParser()
 
 
-def to_lc_messages(history: list[dict] | None) -> list:
-    msgs = []
-    for m in history or []:
-        if m.get("role") == "user":
-            msgs.append(HumanMessage(content=m["content"]))
-        elif m.get("role") == "assistant":
-            msgs.append(AIMessage(content=m["content"]))
-    return msgs
+def answer_question(question: str, history: list[dict] | None = None) -> dict:
+    docs = retrieve_chunks(question, k=3)
+    context_parts = []
+    sources = []
 
+    for d in docs:
+        context_parts.append(d.page_content[:1200])
+        meta = d.metadata or {}
+        sources.append({
+            "source": meta.get("source"),
+            "document_title": meta.get("Document_Title") or meta.get("document_title"),
+            "section": meta.get("Section") or meta.get("section"),
+        })
 
-def answer_question(
-    question: str,
-    history: list[dict] | None = None,
-    k: int = 4,
-    alpha: float = 0.5,
-) -> dict:
-    chunks = retrieve_chunks(question, k=k, alpha=alpha)
-    context = format_context(chunks)
+    context = "\n\n---\n\n".join(context_parts) if context_parts else "No relevant context found."
 
-    chain = PROMPT | get_llm() | StrOutputParser()
-    answer = chain.invoke({
+    answer = rag_chain.invoke({
         "context": context,
-        "history": to_lc_messages(history),
         "question": question,
     })
 
-    sources = [
-        {
-            "source": c.metadata.get("source"),
-            "document_title": c.metadata.get("Document_Title"),
-            "section": c.metadata.get("Section"),
-        }
-        for c in chunks
-    ]
-
-    return {"answer": answer, "sources": sources}
+    return {
+        "answer": answer,
+        "sources": sources,
+    }

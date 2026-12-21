@@ -42,6 +42,12 @@ LEAD_KEYWORDS = {
     "crore", "cr", "lakh", "lac", "bhk",
 }
 
+FAQ_KEYWORDS = {
+    "brokerage", "fee", "fees", "service fee", "gst", "charges",
+    "policy", "nri", "loan", "home loan", "stamp duty", "registration",
+    "how much", "what is", "what are", "explain", "process", "documents",
+}
+
 CONTINUATION_HINTS = [
     "your name", "your phone", "your email", "your budget",
     "timeline", "moving in", "available slots", "book",
@@ -53,16 +59,25 @@ def classify_intent(session_id: str, message: str, history: list[ChatMessage]) -
     """Route to lead_agent if booking/lead intent is detected, else RAG."""
     text = message.lower()
 
-    # 1) Explicit lead keywords in the current message
+    # 0) Explicit booking/action keywords always go to lead_agent
+    action_words = {"book", "schedule", "confirm", "yes", "site visit", "appointment"}
+    if any(w in text for w in action_words):
+        return "lead_agent"
+
+    # 1) FAQ / informational questions go to RAG even in active session
+    if any(kw in text for kw in FAQ_KEYWORDS) and ("?" in message or "what" in text or "how" in text):
+        return "rag"
+
+    # 2) Explicit lead keywords in the current message
     if any(kw in text for kw in LEAD_KEYWORDS):
         return "lead_agent"
 
-    # 2) An active lead session in the backend cache -> stay in lead_agent
+    # 3) An active lead session in the backend cache -> stay in lead_agent
     cached = _SESSION_CACHE.get(session_id)
     if cached and any(cached.get(f) for f in ("property_type", "budget", "timeline", "location", "intent")):
         return "lead_agent"
 
-    # 3) Fallback: previous assistant turn was clearly a lead question
+    # 4) Fallback: previous assistant turn was clearly a lead question
     if history:
         last_assistant = next(
             (m.content.lower() for m in reversed(history) if m.role == "assistant"),

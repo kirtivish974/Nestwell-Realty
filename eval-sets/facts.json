@@ -1,0 +1,610 @@
+{
+  "facts": [
+    {
+      "fact_id": "F001",
+      "statement": "Nestwell Realty was founded in 2016 by Rohan Kulkarni and Meera Deshmukh.",
+      "source_files": [
+        "01_about_and_services.md"
+      ]
+    },
+    {
+      "fact_id": "F002",
+      "statement": "Nestwell Realty has a 14-member advisory team.",
+      "source_files": [
+        "01_about_and_services.md"
+      ]
+    },
+    {
+      "fact_id": "F003",
+      "statement": "Nestwell Realty's Head Office is at 3rd Floor, Atharva Chambers, Paud Road, Kothrud, Pune 411038.",
+      "source_files": [
+        "01_about_and_services.md"
+      ]
+    },
+    {
+      "fact_id": "F004",
+      "statement": "Nestwell Realty's East Pune branch desk is at Office 204, Nyati Millenium, Viman Nagar, Pune 411014.",
+      "source_files": [
+        "01_about_and_services.md"
+      ]
+    },
+    {
+      "fact_id": "F005",
+      "statement": "Effective November 15, 2026, both Nestwell offices operate Tuesday to Sunday from 10:00 AM to 7:30 PM IST and are closed on Mondays.",
+      "source_files": [
+        "01_about_and_services.md",
+        "09_recent_updates.md"
+      ]
+    },
+    {
+      "fact_id": "F006",
+      "statement": "Nestwell offices are closed on Gudi Padwa, Ganesh Chaturthi, and Diwali Laxmi Pujan.",
+      "source_files": [
+        "01_about_and_services.md"
+      ]
+    },
+    {
+      "fact_id": "F007",
+      "statement": "Nestwell Realty's MahaRERA registration number is A52100029481, valid through March 2028.",
+      "source_files": [
+        "01_about_and_services.md",
+        "07_terms_and_conditions.md"
+      ]
+    },
+    {
+      "fact_id": "F008",
+      "statement": "Nestwell Realty covers 10 Pune localities: Baner, Wakad, Kothrud, Bavdhan, Aundh, Kharadi, Viman Nagar, Hadapsar, Hinjewadi, and Koregaon Park.",
+      "source_files": [
+        "01_about_and_services.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F009",
+      "statement": "Accompanied site visits are free for registered clients, with up to 4 properties scheduled in a single half-day tour.",
+      "source_files": [
+        "01_about_and_services.md",
+        "04_buying_and_selling_process.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F010",
+      "statement": "Site visits require at least 24 hours' notice for occupied resale apartments and 4 hours' notice for vacant units.",
+      "source_files": [
+        "01_about_and_services.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F011",
+      "statement": "Complimentary airport or railway station pickup for outstation buyers is available only for pre-booked full-day tours involving properties priced above Rs 1.25 Cr.",
+      "source_files": [
+        "01_about_and_services.md"
+      ]
+    },
+    {
+      "fact_id": "F012",
+      "statement": "Nestwell Realty does not provide legal opinions, structural engineering audits, or interior-design contracting.",
+      "source_files": [
+        "01_about_and_services.md"
+      ]
+    },
+    {
+      "fact_id": "F013",
+      "statement": "The December 2026 catalogue contains 30 properties (NW-101 through NW-130) across 9 active localities, with zero active listings in Aundh.",
+      "source_files": [
+        "02_listings_catalogue.md",
+        "09_recent_updates.md"
+      ]
+    },
+    {
+      "fact_id": "F014",
+      "statement": "Property NW-101 is an available ready-to-move semi-furnished 2 BHK apartment in Baner of 1080 sq ft priced at Rs 92 lakh on floor 6 of 12, East facing.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F015",
+      "statement": "Property NW-102 is an available ready-to-move unfurnished 2 BHK apartment in Baner of 1120 sq ft priced at ₹96,00,000 on floor 9 of 14, North facing.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F016",
+      "statement": "Property NW-103 is a ready-to-move fully furnished 2 BHK apartment in Baner of 1095 sq ft priced at Rs 94.5 lakh, currently Under Offer.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F017",
+      "statement": "Property NW-104 is an available 3 BHK apartment in Baner of 1540 sq ft priced at 1.38 Cr, semi-furnished, West facing.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F018",
+      "statement": "Property NW-105 is an available bare-shell commercial office in Baner of 1450 sq ft priced at ₹1,65,00,000.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F019",
+      "statement": "Property NW-106 is an available unfurnished 2 BHK apartment in Wakad of 980 sq ft priced at Rs 76 lakh.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F020",
+      "statement": "Property NW-107 is a 2 BHK apartment in Wakad of 1010 sq ft priced at ₹79,50,000 that is marked Sold.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F021",
+      "statement": "Property NW-108 is an available under-construction 3 BHK apartment in Wakad of 1390 sq ft priced at Rs 1.08 Cr with possession in Jun 2027.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F022",
+      "statement": "Property NW-109 is an available semi-furnished 2 BHK rental apartment in Wakad of 990 sq ft at ₹28,000/month.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F023",
+      "statement": "Property NW-110 is a fully furnished 2 BHK rental apartment in Wakad of 1005 sq ft at Rs 31,500/month that is currently Leased.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F024",
+      "statement": "Property NW-111 is an available semi-furnished 2 BHK apartment in Kothrud of 1025 sq ft priced at ₹1,12,00,000.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F025",
+      "statement": "Property NW-112 is an available fully furnished 3 BHK apartment in Kothrud of 1480 sq ft priced at 1.62 Cr.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F026",
+      "statement": "Property NW-113 is a 3 BHK apartment in Kothrud of 1420 sq ft priced at Rs 1.49 Cr, currently Under Offer.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F027",
+      "statement": "Property NW-114 is an available semi-furnished 2 BHK rental apartment in Kothrud of 1010 sq ft at Rs 34,000/month.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F028",
+      "statement": "Property NW-115 is an available ready-to-move semi-furnished 2 BHK apartment in Kharadi of 1060 sq ft priced at ₹88,00,000.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F029",
+      "statement": "Property NW-116 is an available under-construction 2 BHK apartment in Kharadi of 1075 sq ft priced at Rs 91 lakh with possession in Dec 2027.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F030",
+      "statement": "Property NW-117 is an available fully furnished 3 BHK apartment in Kharadi of 1610 sq ft priced at 1.44 Cr.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F031",
+      "statement": "Property NW-118 is an available fully furnished 3 BHK rental apartment in Kharadi of 1590 sq ft at ₹48,000/month.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F032",
+      "statement": "Property NW-119 is an available bare-shell ground-floor commercial retail unit in Kharadi of 820 sq ft priced at Rs 1.35 Cr.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F033",
+      "statement": "Property NW-120 is an available semi-furnished 3 BHK apartment in Viman Nagar of 1680 sq ft priced at ₹1,78,00,000.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F034",
+      "statement": "Property NW-121 is an available fully furnished 2 BHK rental apartment in Viman Nagar of 1050 sq ft at Rs 38,000/month.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F035",
+      "statement": "Property NW-122 is an available semi-furnished 2 BHK rental apartment in Viman Nagar of 1040 sq ft at ₹33,000/month.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F036",
+      "statement": "Property NW-123 is an available ready-to-move unfurnished 1 BHK apartment in Hinjewadi of 640 sq ft priced at Rs 46.5 lakh.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F037",
+      "statement": "Property NW-124 is an available under-construction 2 BHK apartment in Hinjewadi of 940 sq ft priced at ₹69,00,000 with possession in Sep 2027.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F038",
+      "statement": "Property NW-125 is an available semi-furnished 1 BHK rental apartment in Hinjewadi of 635 sq ft at Rs 19,500/month.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F039",
+      "statement": "Property NW-126 is an available ready-to-move semi-furnished 2 BHK apartment in Hadapsar of 970 sq ft priced at ₹72,50,000.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F040",
+      "statement": "Property NW-127 is an available under-construction 3 BHK apartment in Hadapsar of 1360 sq ft priced at Rs 1.04 Cr with possession in Mar 2028.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F041",
+      "statement": "Property NW-128 is an available fully furnished 4 BHK apartment in Koregaon Park of 2650 sq ft priced at 3.85 Cr.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F042",
+      "statement": "Property NW-129 is an available fully furnished 3 BHK rental apartment in Koregaon Park of 1850 sq ft at ₹85,000/month.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F043",
+      "statement": "Property NW-130 is an available semi-furnished 4 BHK row house in Bavdhan of 2400 sq ft priced at ₹2,35,00,000 on Ground + 2 floors.",
+      "source_files": [
+        "02_listings_catalogue.md"
+      ]
+    },
+    {
+      "fact_id": "F044",
+      "statement": "All Nestwell Realty brokerage and service fees are subject to 18% GST billed separately on the final tax invoice.",
+      "source_files": [
+        "03_fees_and_brokerage.md",
+        "07_terms_and_conditions.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F045",
+      "statement": "Standard residential resale brokerage is 2% of the final agreed sale value, split 1% payable by the buyer and 1% by the seller.",
+      "source_files": [
+        "03_fees_and_brokerage.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F046",
+      "statement": "Effective November 1, 2026, a flat minimum brokerage of Rs 50,000 per party applies to resale apartments priced below Rs 60 lakh (superseding the earlier Rs 50 lakh threshold).",
+      "source_files": [
+        "03_fees_and_brokerage.md",
+        "09_recent_updates.md"
+      ]
+    },
+    {
+      "fact_id": "F047",
+      "statement": "Effective November 1, 2026, NRI sellers using end-to-end POA adjudication and remote bank/TDS-liaison support pay 1.5% seller-side brokerage instead of 1%, while the buyer side remains 1%.",
+      "source_files": [
+        "09_recent_updates.md"
+      ]
+    },
+    {
+      "fact_id": "F048",
+      "statement": "Resale brokerage is payable 50% upon signing the registered Agreement to Sell (or MoU if delayed beyond 15 days) and 50% on final possession/registration.",
+      "source_files": [
+        "03_fees_and_brokerage.md"
+      ]
+    },
+    {
+      "fact_id": "F049",
+      "statement": "Buyers pay 0% brokerage on primary/builder-direct under-construction inventory where Nestwell is an authorized channel partner (such as NW-108, NW-116, NW-124, NW-127).",
+      "source_files": [
+        "03_fees_and_brokerage.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F050",
+      "statement": "The 0% buyer brokerage rule does not apply to investor-resale units in under-construction projects.",
+      "source_files": [
+        "03_fees_and_brokerage.md"
+      ]
+    },
+    {
+      "fact_id": "F051",
+      "statement": "Standard residential rental brokerage is 1 month's rent from the tenant and 1 month's rent from the landlord.",
+      "source_files": [
+        "03_fees_and_brokerage.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F052",
+      "statement": "Effective December 1, 2026, the 1.5 months' rent lessee brokerage for leases above ₹75,000/month applies only to corporate-entity leases; individual tenants pay 1 month's rent.",
+      "source_files": [
+        "03_fees_and_brokerage.md",
+        "09_recent_updates.md"
+      ]
+    },
+    {
+      "fact_id": "F053",
+      "statement": "Lease renewal coordination through Nestwell costs Rs 5,000 per party, waived if the landlord uses only the automated e-registration partner.",
+      "source_files": [
+        "03_fees_and_brokerage.md"
+      ]
+    },
+    {
+      "fact_id": "F054",
+      "statement": "Commercial sale brokerage is 2% from the buyer and 2% from the seller (applicable to NW-105 and NW-119).",
+      "source_files": [
+        "03_fees_and_brokerage.md"
+      ]
+    },
+    {
+      "fact_id": "F055",
+      "statement": "Commercial lease brokerage for leases of 3 years or more is 2 months' rent from the tenant and 1 month's rent from the landlord.",
+      "source_files": [
+        "03_fees_and_brokerage.md"
+      ]
+    },
+    {
+      "fact_id": "F056",
+      "statement": "Optional Leave & License e-registration and biometric coordination costs ₹2,500 flat, excluding government stamp duty and registration challan.",
+      "source_files": [
+        "03_fees_and_brokerage.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F057",
+      "statement": "Resale token amounts are typically Rs 1,00,000 to ₹2,00,000 (or 1% of deal value, whichever is lower) and must be paid directly to the seller via cheque or RTGS/NEFT, never to Nestwell or in cash.",
+      "source_files": [
+        "04_buying_and_selling_process.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F058",
+      "statement": "Resale document verification typically takes 7 to 10 days, and the MoU or Agreement to Sell is signed within 15 days of token payment with 10% to 20% of sale consideration.",
+      "source_files": [
+        "04_buying_and_selling_process.md"
+      ]
+    },
+    {
+      "fact_id": "F059",
+      "statement": "End-to-end resale property transactions typically take 45 to 60 days.",
+      "source_files": [
+        "04_buying_and_selling_process.md"
+      ]
+    },
+    {
+      "fact_id": "F060",
+      "statement": "Under-construction developer booking amounts are typically ₹1,00,000 to Rs 5,00,000, with 10% payment required before RERA Agreement for Sale registration.",
+      "source_files": [
+        "04_buying_and_selling_process.md"
+      ]
+    },
+    {
+      "fact_id": "F061",
+      "statement": "Sellers can choose a Non-Exclusive Listing or a 90-Day Exclusive Mandate that includes professional photography, 3D floor-plan sketch, and priority portal placement at no extra marketing fee.",
+      "source_files": [
+        "04_buying_and_selling_process.md"
+      ]
+    },
+    {
+      "fact_id": "F062",
+      "statement": "Early termination of a 90-Day Exclusive Mandate by the seller without cause requires reimbursement of documented marketing expenses capped at Rs 15,000.",
+      "source_files": [
+        "07_terms_and_conditions.md"
+      ]
+    },
+    {
+      "fact_id": "F063",
+      "statement": "Mandatory seller onboarding documents are Index II / Sale Deed copy, Society Share Certificate (if applicable), Aadhaar/PAN of all co-owners, and latest electricity/maintenance bills.",
+      "source_files": [
+        "04_buying_and_selling_process.md"
+      ]
+    },
+    {
+      "fact_id": "F064",
+      "statement": "Standard residential rental agreements are for 11 months or 22 months under Maharashtra Leave & License.",
+      "source_files": [
+        "05_rental_and_nri_desk.md"
+      ]
+    },
+    {
+      "fact_id": "F065",
+      "statement": "Interest-free refundable security deposits are typically 2 to 3 months' rent for unfurnished/semi-furnished flats and 3 to 4 months' rent for fully furnished homes.",
+      "source_files": [
+        "05_rental_and_nri_desk.md",
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F066",
+      "statement": "Standard lock-in period is 6 months on an 11-month lease (or 11 months on a 22-month lease), with a 1-month notice period post lock-in.",
+      "source_files": [
+        "05_rental_and_nri_desk.md"
+      ]
+    },
+    {
+      "fact_id": "F067",
+      "statement": "Standard annual rent escalation on 22-month or renewed leases is 7% to 8% per annum unless capped in the agreement.",
+      "source_files": [
+        "05_rental_and_nri_desk.md"
+      ]
+    },
+    {
+      "fact_id": "F068",
+      "statement": "Tenants must submit Aadhaar, PAN, employment/student ID, and complete Pune Police tenant verification prior to key handover.",
+      "source_files": [
+        "05_rental_and_nri_desk.md"
+      ]
+    },
+    {
+      "fact_id": "F069",
+      "statement": "Gated societies may charge a one-time move-in/shifting fee of ₹2,000 to Rs 10,000, paid by the tenant directly to the society.",
+      "source_files": [
+        "05_rental_and_nri_desk.md"
+      ]
+    },
+    {
+      "fact_id": "F070",
+      "statement": "Roughly 25% of Nestwell's sales and leasing clients are NRIs, primarily in the US, UK, UAE, Singapore, and Germany.",
+      "source_files": [
+        "05_rental_and_nri_desk.md"
+      ]
+    },
+    {
+      "fact_id": "F071",
+      "statement": "A dedicated NRI Relationship Manager is assigned for transactions above ₹80 lakh or portfolio management of 2 or more rental units.",
+      "source_files": [
+        "05_rental_and_nri_desk.md"
+      ]
+    },
+    {
+      "fact_id": "F072",
+      "statement": "Nestwell's five empaneled home-loan partners are State Bank of India (SBI), HDFC Bank, ICICI Bank, Axis Bank, and Bajaj Housing Finance.",
+      "source_files": [
+        "06_home_loan_partners.md"
+      ]
+    },
+    {
+      "fact_id": "F073",
+      "statement": "Nestwell provides complimentary home-loan facilitation and does not charge buyers any commission for loan processing.",
+      "source_files": [
+        "01_about_and_services.md",
+        "06_home_loan_partners.md"
+      ]
+    },
+    {
+      "fact_id": "F074",
+      "statement": "Typical Loan-to-Value (LTV) is up to 80% for properties up to Rs 75 lakh and 75% for properties above ₹75 lakh.",
+      "source_files": [
+        "06_home_loan_partners.md"
+      ]
+    },
+    {
+      "fact_id": "F075",
+      "statement": "Nestwell-referred salaried applicants receive up to 50% waiver on standard bank processing fees with HDFC Bank and Bajaj Housing Finance, not applicable to SBI's flat fee structure.",
+      "source_files": [
+        "06_home_loan_partners.md"
+      ]
+    },
+    {
+      "fact_id": "F076",
+      "statement": "Home-loan in-principle pre-approval takes 3 to 5 working days and is valid for 90 days.",
+      "source_files": [
+        "06_home_loan_partners.md"
+      ]
+    },
+    {
+      "fact_id": "F077",
+      "statement": "Final home-loan sanction takes 15 to 20 working days for ready-to-move resale units and 10 to 14 working days for APF-approved under-construction projects.",
+      "source_files": [
+        "06_home_loan_partners.md"
+      ]
+    },
+    {
+      "fact_id": "F078",
+      "statement": "Under the non-circumvention clause, if a client closes a deal directly within 12 months of Nestwell's last documented introduction, full brokerage plus 18% GST remains payable.",
+      "source_files": [
+        "07_terms_and_conditions.md"
+      ]
+    },
+    {
+      "fact_id": "F079",
+      "statement": "Brokerage invoices are payable within 7 calendar days of the triggering milestone, with delayed payments attracting 18% per annum simple interest.",
+      "source_files": [
+        "07_terms_and_conditions.md"
+      ]
+    },
+    {
+      "fact_id": "F080",
+      "statement": "If a sale fails solely due to a defect in the seller's marketable title discovered before registration, no brokerage is payable by the buyer.",
+      "source_files": [
+        "07_terms_and_conditions.md"
+      ]
+    },
+    {
+      "fact_id": "F081",
+      "statement": "If a buyer unilaterally withdraws after signing the Agreement to Sell without a title defect, the 50% milestone brokerage already due remains non-refundable.",
+      "source_files": [
+        "07_terms_and_conditions.md"
+      ]
+    },
+    {
+      "fact_id": "F082",
+      "statement": "Disputes under Nestwell's Terms and Conditions are subject to the exclusive jurisdiction of courts in Pune, Maharashtra.",
+      "source_files": [
+        "07_terms_and_conditions.md"
+      ]
+    },
+    {
+      "fact_id": "F083",
+      "statement": "Nestwell does not actively list or service properties in Pimple Saudagar, Wagholi, or Sinhagad Road.",
+      "source_files": [
+        "08_faq.md"
+      ]
+    },
+    {
+      "fact_id": "F084",
+      "statement": "Resale properties completed before May 2017 or with Occupancy Certificates prior to RERA do not carry project RERA registration numbers.",
+      "source_files": [
+        "08_faq.md"
+      ]
+    }
+  ]
+}

@@ -31,4 +31,3 @@ requests
 
 # Pydantic
 pydantic
-EOF

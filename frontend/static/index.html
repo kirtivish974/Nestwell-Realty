@@ -651,10 +651,36 @@
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
+    // Strip Markdown symbols and tables so replies read like natural human chat
+    function cleanBotText(text) {
+      if (!text) return "";
+      let t = text;
+      // Remove table separator rows like |---|---|
+      t = t.replace(/^\s*\|?[-: ]+\|[-: |]+$/gm, "");
+      // Convert markdown table rows "| a | b |" into "a — b"
+      t = t.replace(/^\s*\|(.+)\|\s*$/gm, (m, inner) => {
+        const cells = inner.split("|").map(c => c.trim()).filter(Boolean);
+        return cells.join(" — ");
+      });
+      // Remove bold/italic/code markers
+      t = t.replace(/\*\*(.*?)\*\*/g, "$1");
+      t = t.replace(/\*(.*?)\*/g, "$1");
+      t = t.replace(/`(.*?)`/g, "$1");
+      // Remove headings ###
+      t = t.replace(/^#{1,6}\s*/gm, "");
+      // Collapse multiple blank lines
+      t = t.replace(/\n{3,}/g, "\n\n");
+      return t.trim();
+    }
+
     function appendMessage(role, text) {
       const div = document.createElement("div");
       div.className = `msg ${role}`;
-      div.textContent = text;
+      if (role === "assistant") {
+        div.textContent = cleanBotText(text);
+      } else {
+        div.textContent = text;
+      }
       messagesEl.appendChild(div);
       scrollToBottom();
       return div;
@@ -707,7 +733,6 @@
       sendMessage();
     }
 
-    // ---- NEW: reset conversation ----
     function resetChat() {
       sessionStorage.setItem("nestwell_session_id", newSessionId());
       sessionStorage.setItem("nestwell_history", "[]");
@@ -771,7 +796,6 @@
         typing.remove();
         appendMessage("assistant", answer);
 
-        // If the agent confirmed a booking, show a confirmation card
         const leadState = responseData && responseData.lead_state;
         if (leadState && (leadState.booking_status === "confirmed" || leadState.booking_status === "mock_confirmed")) {
           appendBookingCard({
@@ -781,7 +805,6 @@
           });
         }
 
-        // Subtle "on file" bar so the user sees what the concierge remembers
         updateLeadBar(leadState);
 
         sendBtn.disabled = false;
@@ -793,7 +816,7 @@
       }
     }
 
-    // ---- Restore history on reload (optional, keeps chat alive across refresh) ----
+    // ---- Restore history on reload ----
     (function restoreHistory() {
       try {
         const hist = JSON.parse(sessionStorage.getItem("nestwell_history") || "[]");

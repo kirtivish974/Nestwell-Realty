@@ -34,15 +34,18 @@ class ExtractedLead(BaseModel):
 EXTRACT_PROMPT = ChatPromptTemplate.from_messages([
     ("system",
      "You extract structured real-estate lead fields from a conversation.\n"
-     "CRITICAL: When the SAME field is mentioned more than once, ALWAYS return "
-     "the value from the MOST RECENT user message. The latest message wins.\n"
-     "If the user says a new property_type/budget/location/timeline, return the NEW value — "
-     "do not carry forward the old one.\n"
+     "CRITICAL: The line marked [CURRENT] is the user's latest message and ALWAYS wins on conflicts.\n"
+     "If the user replies with just a single word or short phrase that looks like a person's name "
+     "(e.g. 'kiti', 'rahul', 'priya'), ALWAYS put it in the `name` field — even if the word is unusual.\n"
+     "If the assistant just asked for a specific field (name, email, phone, budget, timeline, location), "
+     "treat the user's short reply as the value for that field.\n"
      "Normalize property_type to e.g. '3 BHK', '2 BHK', '4 BHK', 'Villa', 'Commercial'.\n"
      "Normalize intent to one of: buy, rent, lease, sell, inquire, or null.\n"
      "Return JSON only. Use null for unknown fields.\n"
      "{format_instructions}"),
-    ("human", "Conversation:\n{conversation}"),
+    ("human",
+     "Extract fields from the conversation below. The [CURRENT] line is the latest user message.\n\n"
+     "{conversation}"),
 ])
 
 extract_chain = (
@@ -90,7 +93,8 @@ CONVERSATIONAL_PROMPT = ChatPromptTemplate.from_messages([
      "Paraphrase it. NEVER quote brokerage policy tables, fee schedules, "
      "checklists, legal disclaimers, or document sections verbatim. If the user "
      "asks about fees, summarize the policy in one sentence.\n"
-     "- If user confirms a slot/property, confirm warmly with the event ID."),
+     "- If user confirms a slot/property, confirm warmly with the event ID.\n"
+     "- Speak like a real human in a chat: 1-3 natural sentences. NEVER use Markdown tables, headings, bold **...**, or bullet lists."),
     ("human", "{user_message}"),
 ])
 
@@ -155,16 +159,33 @@ def _hour_mentioned(text: str) -> bool:
 
 
 def collect_node(state: LeadState) -> dict:
-    convo = "\n".join(f"{m.type}: {m.content}" for m in state["messages"][-8:])
+    # Give the extractor both the last assistant question and the last 2 user messages
+    msgs = state["messages"]
+    user_msgs = [m for m in msgs if m.type == "human"]
+    recent_users = user_msgs[-2:]
+
+    convo_lines = []
+    for i, m in enumerate(recent_users):
+        label = "CURRENT" if i == len(recent_users) - 1 else "PREVIOUS"
+        convo_lines.append(f"[{label}] user: {m.content}")
+
+    assistant_msgs = [m for m in msgs if m.type == "ai"]
+    if assistant_msgs:
+        convo_lines.insert(0, f"[LAST_QUESTION] assistant: {assistant_msgs[-1].content[:200]}")
+
+    convo = "\n".join(convo_lines)
     extracted = extract_chain.invoke({"conversation": convo})
 
-    # NEW: only trust extraction for fields the user *actually mentioned* in the
-    # latest message; otherwise fall back to existing state.
-    last_user = _last_user_text(state)
+    last_user = _last_user_text(state).strip()
     last_user_l = last_user.lower()
 
-    # Cheap presence check per field so a stale extraction from older turns
-    # (which the LLM still sees in `convo`) can't override current state.
+    # Deterministic fallback: if name is missing and user sent 1-3 plain words, treat it as name
+    if not (state.get("name") or extracted.get("name")):
+        words = last_user.split()
+        if 1 <= len(words) <= 3 and "@" not in last_user and not any(ch.isdigit() for ch in last_user):
+            extracted["name"] = last_user
+
+    # Only overwrite fields explicitly referenced in the latest user message
     FIELD_HINTS = {
         "property_type": r"\b(\d\s*bhk|villa|commercial|penthouse|studio)\b",
         "intent":        r"\b(buy|rent|lease|sell|purchase|inquire)\b",
@@ -180,17 +201,13 @@ def collect_node(state: LeadState) -> dict:
     for field in REQUIRED_FIELDS + ["intent"]:
         new_val = extracted.get(field)
         existing = state.get(field)
-
-        # If the latest user message explicitly references this field,
-        # the freshly extracted value is authoritative (overwrite!).
         mentioned = bool(re.search(FIELD_HINTS.get(field, r"$^"), last_user_l))
 
         if mentioned and new_val:
-            merged[field] = new_val          # <-- overwrite stale value
+            merged[field] = new_val
         else:
             merged[field] = existing or new_val
 
-    # --- unchanged normalization below ---
     if merged.get("property_type"):
         merged["property_type"] = re.sub(
             r"(\d)\s*BHK", r"\1 BHK", merged["property_type"], flags=re.IGNORECASE
@@ -258,11 +275,12 @@ def retrieve_listings_node(state: LeadState) -> dict:
 
     slots = state.get("available_slots") or search_available_slots()
     return {
-        "listings_context": listings_summary,   # now compact JSON, not raw chunks
+        "listings_context": listings_summary,
         "available_slots": slots,
         "booking_offered": True,
         "ready_to_book": True,
     }
+
 
 def respond_node(state: LeadState) -> dict:
     last_user = _last_user_text(state)
@@ -299,12 +317,15 @@ def book_node(state: LeadState) -> dict:
     if state.get("missing_fields"):
         return {}
 
+    if state.get("booked_event_id") and state.get("booking_status") in {"confirmed", "mock_confirmed"}:
+        return {}
+
     slot = state.get("selected_slot")
     if not slot:
         return {}
 
     session_id = state["session_id"]
-    property_code = state.get("selected_property") or "property"
+    property_code = state.get("selected_property") or "NW-112"
 
     booking = create_booking(session_id=session_id, slot_iso=slot)
 
@@ -315,24 +336,25 @@ def book_node(state: LeadState) -> dict:
         }
 
     lead_payload = {
-    "session_id": session_id,
-    "name": state.get("name"),
-    "email": state.get("email"),
-    "phone": state.get("phone"),
-    "property_type": state.get("property_type"),
-    "location": state.get("location"),
-    "budget": state.get("budget"),
-    "timeline": state.get("timeline"),
-    "intent": state.get("intent"),
-    "qualification": state.get("qualification"),
-    "property_code": property_code,
-    "slot": slot,
-    "event_id": booking.get("event_id"),
-    "summary": (
-        f"{state.get('intent')} {state.get('property_type')} in "
-        f"{state.get('location')} ({state.get('budget')})"
-    ),}
-    
+        "session_id": session_id,
+        "name": state.get("name"),
+        "email": state.get("email"),
+        "phone": state.get("phone"),
+        "property_type": state.get("property_type"),
+        "location": state.get("location"),
+        "budget": state.get("budget"),
+        "timeline": state.get("timeline"),
+        "intent": state.get("intent"),
+        "qualification": state.get("qualification"),
+        "property_code": property_code,
+        "slot": slot,
+        "event_id": booking.get("event_id"),
+        "summary": (
+            f"{state.get('intent')} {state.get('property_type')} in "
+            f"{state.get('location')} ({state.get('budget')})"
+        ),
+    }
+
     sync_lead_to_sheet(lead_payload)
     send_sales_notification(
         subject=f"Site visit booked: {property_code} — {state.get('name')}",
@@ -349,4 +371,5 @@ def book_node(state: LeadState) -> dict:
         "booked_event_id": booking.get("event_id"),
         "booking_status": booking.get("status"),
         "ready_to_book": False,
+        "selected_slot": None,
     }

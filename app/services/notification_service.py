@@ -6,10 +6,6 @@ from app.config import settings
 
 
 def send_sales_notification(subject: str, body: str) -> dict:
-    """
-    Send notification email via Gmail SMTP with App Password.
-    Returns {"status": "sent"} or {"status": "failed", "error": ...}.
-    """
     sender = settings.GMAIL_SENDER
     recipient = settings.SALES_NOTIFICATION_EMAIL or sender
     app_password = getattr(settings, "GMAIL_APP_PASSWORD", None)

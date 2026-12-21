@@ -1,18 +1,41 @@
 services:
   weaviate:
     image: cr.weaviate.io/semitechnologies/weaviate:1.32.2
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - '8080'
+      - --scheme
+      - http
     ports:
       - "8080:8080"
       - "50051:50051"
+    volumes:
+      - weaviate_data:/var/lib/weaviate
     restart: on-failure:0
     environment:
       QUERY_DEFAULTS_LIMIT: 25
-      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
-      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
-      DEFAULT_VECTORIZER_MODULE: "none"
-      CLUSTER_HOSTNAME: "node1"
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      CLUSTER_HOSTNAME: 'node1'
+
+  api:
+    build: .
+    container_name: nestwell-api
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      - weaviate
+    environment:
+      - WEAVIATE_URL=http://weaviate:8080
+      - WEAVIATE_COLLECTION=MyDocs
     volumes:
-      - weaviate_data:/var/lib/weaviate
+      - ./credentials:/app/credentials:ro
+      - ./leadflow.db:/app/leadflow.db
+    env_file:
+      - .env
 
 volumes:
   weaviate_data:

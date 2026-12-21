@@ -1,0 +1,89 @@
+{
+  "gaps": [
+    {
+      "gap_id": "G001",
+      "question_a_customer_might_ask": "Do you have any 2 BHK flats for sale in Magarpatta City or Pimple Saudagar?",
+      "why_unanswerable": "Magarpatta City is unmentioned and Pimple Saudagar is explicitly outside Nestwell's 10 covered localities, with no listings in either area."
+    },
+    {
+      "gap_id": "G002",
+      "question_a_customer_might_ask": "What is the exact Maharashtra stamp duty and registration fee I will pay on NW-101 (Rs 92 lakh) in Baner?",
+      "why_unanswerable": "The documents mention that stamp duty and registration are excluded from prices and e-registration fees, but never state Maharashtra stamp duty percentages or registration charges."
+    },
+    {
+      "gap_id": "G003",
+      "question_a_customer_might_ask": "What is the exact home loan interest rate SBI or HDFC Bank will give me right now?",
+      "why_unanswerable": "The home-loan document explicitly states rates are at the bank's discretion and does not list current interest rates."
+    },
+    {
+      "gap_id": "G004",
+      "question_a_customer_might_ask": "Can you guarantee at least 6% annual rental yield if I buy NW-117 in Kharadi as an investment?",
+      "why_unanswerable": "Terms and Conditions explicitly state Nestwell makes no guarantee regarding future capital appreciation or assured rental yield."
+    },
+    {
+      "gap_id": "G005",
+      "question_a_customer_might_ask": "How does Nestwell's brokerage compare to NoBroker or 99acres?",
+      "why_unanswerable": "Competitor pricing, policies, and comparisons are completely absent from the knowledge base."
+    },
+    {
+      "gap_id": "G006",
+      "question_a_customer_might_ask": "Do you have any 5 BHK penthouses, studio apartments, or agricultural plots near Pune?",
+      "why_unanswerable": "Only 1, 2, 3, and 4 BHK residential units and two commercial units are listed; 5 BHK, studio apartments, and land/agricultural plots are not offered."
+    },
+    {
+      "gap_id": "G007",
+      "question_a_customer_might_ask": "What is the exact monthly society maintenance charge for NW-104 in Baner?",
+      "why_unanswerable": "The listings catalogue does not include society maintenance charges for any property."
+    },
+    {
+      "gap_id": "G008",
+      "question_a_customer_might_ask": "Are pets allowed in NW-109 (Wakad) or NW-121 (Viman Nagar)?",
+      "why_unanswerable": "Society pet policies are not recorded in the rental policy or listings catalogue."
+    },
+    {
+      "gap_id": "G009",
+      "question_a_customer_might_ask": "How much TDS must a buyer deduct when buying a Rs 1.5 Cr flat from an NRI seller, and how do I claim capital gains exemption?",
+      "why_unanswerable": "The NRI Desk notes TDS applies but explicitly states Nestwell does not calculate TDS/capital gains liability or give tax/legal advice."
+    },
+    {
+      "gap_id": "G010",
+      "question_a_customer_might_ask": "Can Nestwell's legal team resolve a title dispute between co-heirs on my ancestral flat in Kothrud?",
+      "why_unanswerable": "Nestwell explicitly states it does not provide legal opinions and advises engaging an independent property advocate."
+    },
+    {
+      "gap_id": "G011",
+      "question_a_customer_might_ask": "What is the exact parking allocation (covered vs open, number of slots) for NW-112 in Kothrud?",
+      "why_unanswerable": "The listings catalogue does not include parking slot counts or types."
+    },
+    {
+      "gap_id": "G012",
+      "question_a_customer_might_ask": "Do you offer interior design or modular kitchen renovation packages after possession?",
+      "why_unanswerable": "The About page explicitly states Nestwell does not provide interior-design contracting."
+    },
+    {
+      "gap_id": "G013",
+      "question_a_customer_might_ask": "What is the exact age of the building for resale property NW-111 in Kothrud?",
+      "why_unanswerable": "Building construction year/age is not listed in the catalogue."
+    },
+    {
+      "gap_id": "G014",
+      "question_a_customer_might_ask": "Do you have any PG accommodations or shared hostel beds in Hinjewadi?",
+      "why_unanswerable": "PG/hostel beds are not listed; only full-unit apartments, a row house, and commercial units are offered."
+    },
+    {
+      "gap_id": "G015",
+      "question_a_customer_might_ask": "Can you tell me the MahaRERA project registration numbers for NW-108, NW-116, NW-124, and NW-127?",
+      "why_unanswerable": "Only Nestwell's agent MahaRERA number (A52100029481) is provided; individual developer project RERA numbers are not listed."
+    },
+    {
+      "gap_id": "G016",
+      "question_a_customer_might_ask": "Which specific properties in Aundh will be listed in January 2027 and at what prices?",
+      "why_unanswerable": "The updates page only notes zero active Aundh listings in December 2026 and expects new inventory in January 2027 without details."
+    },
+    {
+      "gap_id": "G017",
+      "question_a_customer_might_ask": "Does NW-128 in Koregaon Park allow unmarried bachelors as tenants if the owner decides to rent it out?",
+      "why_unanswerable": "NW-128 is listed for sale (not rent), and bachelor acceptance is stated to vary by society bylaws and owner preference rather than being specified per listing."
+    }
+  ]
+}

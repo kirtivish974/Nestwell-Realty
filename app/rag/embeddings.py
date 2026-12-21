@@ -1,4 +1,5 @@
 # app/rag/embeddings.py
+import os
 import weaviate
 from weaviate.classes.init import AdditionalConfig, Timeout
 from weaviate.classes.config import Configure, Property, DataType
@@ -13,12 +14,16 @@ _store_cache = {}
 
 
 def get_client():
-    """Reuse a single local Weaviate client."""
+    """Reuse a single local/Docker Weaviate client."""
     global _client
     if _client is None:
+        weaviate_url = os.getenv("WEAVIATE_URL", "http://localhost:8080")
+        host = weaviate_url.replace("http://", "").replace("https://", "").split(":")[0]
+        port = int(weaviate_url.split(":")[-1]) if ":" in weaviate_url else 8080
+
         _client = weaviate.connect_to_local(
-            host="weaviate",
-            port=8080,
+            host=host,
+            port=port,
             grpc_port=50051,
             additional_config=AdditionalConfig(
                 timeout=Timeout(init=30, query=60, insert=60)
