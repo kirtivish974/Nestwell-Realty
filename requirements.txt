@@ -12,6 +12,7 @@ langgraph
 
 # Vector DB
 weaviate-client
+langchain-weaviate
 
 # Google APIs (Calendar / Sheets / Gmail)
 google-api-python-client
@@ -28,5 +29,6 @@ python-dotenv
 # HTTP / utilities
 requests
 
-# Pydantic (usually pulled by fastapi, pin explicitly for safety)
+# Pydantic
 pydantic
+EOF
