@@ -10,21 +10,21 @@ load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
 
-# Active Groq models from your key
+# Active Groq models (each has its own 100 RPD bucket)
 GROQ_MODELS = [
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
     "qwen/qwen3.8-27b",
 ]
 
+# Active Gemini fallback models (2.5-flash is retired for new users)
 GEMINI_FALLBACKS = [
-    "gemini-2.5-flash-lite",
-    "gemini-2.5-flash",
+    "gemini-3.5-flash-lite",
 ]
 
 
 def get_llm(temperature: float = 0.2) -> Runnable:
-    """Primary: Groq ultra-fast OSS models. Fallback: Gemini."""
+    """Primary: Groq OSS models. Fallback: Gemini 3.5 Flash Lite."""
     llms = []
 
     if GROQ_API_KEY:
@@ -48,8 +48,15 @@ def get_llm(temperature: float = 0.2) -> Runnable:
                 )
             )
 
+    if not llms:
+        raise RuntimeError("No LLM API keys configured (GROQ_API_KEY / GOOGLE_API_KEY).")
+
     primary = llms[0]
-    for fb in llms[1:]:
-        primary = primary.with_fallbacks([fb])
+    if len(llms) > 1:
+        # Catch ANY exception (including Groq RateLimitError / APIStatusError)
+        primary = primary.with_fallbacks(
+            llms[1:],
+            exceptions_to_handle=(Exception,),
+        )
 
     return primary
