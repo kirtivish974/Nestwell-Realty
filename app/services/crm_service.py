@@ -1,6 +1,7 @@
 # app/services/crm_service.py
 import os
 from datetime import datetime, timezone
+from typing import Optional
 
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
@@ -15,10 +16,23 @@ SCOPES = [
 
 _sheets_service = None
 
+# Canonical column headers and their corresponding lead payload keys
 HEADERS = [
-    "Session ID", "Updated At", "Name", "Email", "Phone",
-    "Property Type", "Location", "Budget", "Timeline", "Intent",
-    "Qualification", "Property Code", "Selected Slot", "Event ID", "Summary",
+    "Session ID",
+    "Updated At",
+    "Name",
+    "Email",
+    "Phone",
+    "Property Type",
+    "Location",
+    "Budget",
+    "Timeline",
+    "Intent",
+    "Qualification",
+    "Property Code",
+    "Selected Slot",
+    "Event ID",
+    "Summary",
 ]
 
 FIELD_MAP = {
@@ -57,6 +71,7 @@ def _get_sheets_service():
 
 
 def _ensure_headers(sheet, spreadsheet_id: str, tab: str) -> list[str]:
+    """Ensure row 1 has headers; return the list of headers in column order."""
     existing = (
         sheet.values()
         .get(spreadsheetId=spreadsheet_id, range=f"{tab}!1:1")
@@ -66,6 +81,7 @@ def _ensure_headers(sheet, spreadsheet_id: str, tab: str) -> list[str]:
     if existing and any(existing[0]):
         return existing[0]
 
+    # Write canonical headers if row 1 is empty
     sheet.values().update(
         spreadsheetId=spreadsheet_id,
         range=f"{tab}!A1",
@@ -76,6 +92,10 @@ def _ensure_headers(sheet, spreadsheet_id: str, tab: str) -> list[str]:
 
 
 def sync_lead_to_sheet(lead_payload: dict) -> dict:
+    """
+    Append or update a lead row in Google Sheets.
+    Matches existing rows by Session ID. Maps fields by header name.
+    """
     spreadsheet_id = settings.GOOGLE_SHEETS_ID
     tab = settings.GOOGLE_SHEETS_TAB or "Leads"
     service = _get_sheets_service()
@@ -88,12 +108,16 @@ def sync_lead_to_sheet(lead_payload: dict) -> dict:
 
     try:
         headers = _ensure_headers(sheet, spreadsheet_id, tab)
+        num_cols = len(headers)
+
+        # Build row values according to the actual column order in the sheet
         row_values = []
         for h in headers:
             key = FIELD_MAP.get(h, h.lower().replace(" ", "_"))
             val = payload.get(key, "")
             row_values.append("" if val is None else str(val))
 
+        # Read existing Session IDs from the "Session ID" column
         session_col_idx = headers.index("Session ID") if "Session ID" in headers else 0
         col_letter = chr(ord("A") + session_col_idx)
 
@@ -103,12 +127,12 @@ def sync_lead_to_sheet(lead_payload: dict) -> dict:
             .execute()
             .get("values", [])
         )
-        existing_ids = [r[0] for r in existing[1:] if r]
+        existing_ids = [r[0] for r in existing[1:] if r]  # skip header row
 
         session_id = str(lead_payload.get("session_id", ""))
         if session_id and session_id in existing_ids:
-            row_index = existing_ids.index(session_id) + 2
-            end_col = chr(ord("A") + len(headers) - 1) if len(headers) <= 26 else "Z"
+            row_index = existing_ids.index(session_id) + 2  # +1 for header, +1 for 1-based
+            end_col = chr(ord("A") + num_cols - 1) if num_cols <= 26 else "Z"
             range_name = f"{tab}!A{row_index}:{end_col}{row_index}"
             sheet.values().update(
                 spreadsheetId=spreadsheet_id,

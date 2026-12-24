@@ -109,7 +109,6 @@ def _last_user_text(state: LeadState) -> str:
 
 
 def _next_focus_fields(missing: list[str]) -> list[str]:
-    """Limit what the LLM is told to ask to 1-2 priority fields."""
     priority = ["location", "budget", "timeline", "name", "email", "phone"]
     return [f for f in priority if f in missing][:2]
 
@@ -159,7 +158,6 @@ def _hour_mentioned(text: str) -> bool:
 
 
 def collect_node(state: LeadState) -> dict:
-    # Give the extractor both the last assistant question and the last 2 user messages
     msgs = state["messages"]
     user_msgs = [m for m in msgs if m.type == "human"]
     recent_users = user_msgs[-2:]
@@ -174,7 +172,13 @@ def collect_node(state: LeadState) -> dict:
         convo_lines.insert(0, f"[LAST_QUESTION] assistant: {assistant_msgs[-1].content[:200]}")
 
     convo = "\n".join(convo_lines)
-    extracted = extract_chain.invoke({"conversation": convo})
+    try:
+        extracted = extract_chain.invoke({"conversation": convo})
+        if not isinstance(extracted, dict):
+            extracted = {}
+    except Exception as e:
+        print(f"[collect_node] extract_chain failed, using empty dict: {e}")
+        extracted = {}
 
     last_user = _last_user_text(state).strip()
     last_user_l = last_user.lower()
@@ -185,7 +189,6 @@ def collect_node(state: LeadState) -> dict:
         if 1 <= len(words) <= 3 and "@" not in last_user and not any(ch.isdigit() for ch in last_user):
             extracted["name"] = last_user
 
-    # Only overwrite fields explicitly referenced in the latest user message
     FIELD_HINTS = {
         "property_type": r"\b(\d\s*bhk|villa|commercial|penthouse|studio)\b",
         "intent":        r"\b(buy|rent|lease|sell|purchase|inquire)\b",

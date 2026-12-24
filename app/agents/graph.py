@@ -126,6 +126,7 @@ def run_lead_agent(session_id: str, message: str, history: list[dict]) -> dict:
         **{k: lead_state.get(k) for k in _PERSIST_KEYS},
     }
 
+    # Build a clean payload for Sheets + SQLite
     summary = (
         f"{lead_state.get('intent') or ''} "
         f"{lead_state.get('property_type') or ''} in "
@@ -164,6 +165,7 @@ def run_lead_agent(session_id: str, message: str, history: list[dict]) -> dict:
             },
         )
 
+        # Sync to Google Sheets whenever we have at least some lead data
         if any([
             lead_state.get("name"),
             lead_state.get("email"),

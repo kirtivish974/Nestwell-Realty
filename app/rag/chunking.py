@@ -11,8 +11,8 @@ def clean_markdown(md_text: str) -> str:
 def chunk_single_markdown(
     md_text: str,
     existing_metadata: dict,
-    chunk_size: int = 1000,
-    chunk_overlap: int = 150,
+    chunk_size: int = 700,
+    chunk_overlap: int = 250,
 ):
   md_text = clean_markdown(md_text)
 
